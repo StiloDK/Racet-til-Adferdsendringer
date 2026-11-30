@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://d0q2g65ahgok" path="res://assets/sprites/world_tileset.png" id="1_pjaip"]
 [ext_resource type="PackedScene" uid="uid://c7n62l8fdi7cp" path="res://Player.tscn" id="1_ro1ds"]
+[ext_resource type="Script" uid="uid://e5j4ss5po5lf" path="res://Scripts/Work/WorkEarnMoneyScript.gd" id="3_1walv"]
 [ext_resource type="Texture2D" uid="uid://dlwjuararvell" path="res://icon.svg" id="3_pfkox"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ro1ds"]
@@ -177,6 +178,10 @@ physics_layer_0/collision_mask = 3
 navigation_layer_0/layers = 1
 sources/0 = SubResource("TileSetAtlasSource_ro1ds")
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_dx3ca"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1walv"]
+
 [node name="Work" type="Node2D" unique_id=1968588214]
 
 [node name="CharacterBody2D" parent="." unique_id=499769769 instance=ExtResource("1_ro1ds")]
@@ -200,7 +205,38 @@ position = Vector2(0, 114)
 tile_map_data = PackedByteArray("AAD7/+b/AAACAAEAAAD7/+X/AAACAAEAAAD7/+T/AAACAAEAAAAGAOX/AAACAAEAAAAGAOT/AAACAAEAAAAHAPH/AAACAAEAAAAGAPH/AAACAAEAAAAGAPD/AAACAAEAAAAIAPH/AAACAAEAAAAJAPH/AAACAAEAAAAKAPH/AAACAAEAAAALAPH/AAACAAEAAAAMAPH/AAACAAEAAAANAPH/AAACAAEAAAANAP7/AAACAAEAAAANAP//AAACAAEAAAAMAP//AAACAAEAAAALAP//AAACAAEAAAAKAP//AAACAAEAAAAJAP//AAACAAEAAAAIAP//AAACAAEAAAAHAP//AAACAAEAAAAGAP//AAACAAEAAAAFAP//AAACAAEAAAAEAP//AAACAAEAAAADAP//AAACAAEAAAACAP//AAACAAEAAAABAP//AAACAAEAAAAAAP//AAACAAEAAAD/////AAACAAEAAAD+////AAACAAEAAAD9////AAACAAEAAAD8////AAACAAEAAAD7////AAACAAEAAAD6////AAACAAEAAAD5////AAACAAEAAAD4////AAACAAEAAAD3////AAACAAEAAAD2////AAACAAEAAAD1////AAACAAEAAAD1//7/AAACAAEAAAD1//3/AAACAAEAAAD1//z/AAACAAEAAAD1//v/AAACAAEAAAD1//r/AAACAAEAAAD1//n/AAACAAEAAAD1//j/AAACAAEAAAD1//f/AAACAAEAAAD1//b/AAACAAEAAAD1//X/AAACAAEAAAD1//T/AAACAAEAAAD1//P/AAACAAEAAAD1//L/AAACAAEAAAD1//H/AAACAAEAAAD2//H/AAACAAEAAAD3//H/AAACAAEAAAD4//H/AAACAAEAAAD5//H/AAACAAEAAAD6//H/AAACAAEAAAD7//H/AAACAAEAAAANAPr/AAACAAEAAAANAPv/AAACAAEAAAANAPz/AAACAAEAAAANAP3/AAACAAEAAAANAPL/AAACAAEAAAANAPP/AAACAAEAAAANAPT/AAACAAEAAAANAPX/AAACAAEAAAANAPb/AAACAAEAAAANAPf/AAACAAEAAAANAPj/AAACAAEAAAANAPn/AAACAAEAAAAGAO//AAACAAEAAAAGAO7/AAACAAEAAAAGAO3/AAACAAEAAAAGAOz/AAACAAEAAAAGAOv/AAACAAEAAAAGAOr/AAACAAEAAAAGAOn/AAACAAEAAAAGAOb/AAACAAEAAAAGAOf/AAACAAEAAAAGAOj/AAACAAEAAAD7/+f/AAACAAEAAAD7/+j/AAACAAEAAAD7/+n/AAACAAEAAAD7/+r/AAACAAEAAAD7/+v/AAACAAEAAAD7/+z/AAACAAEAAAD7/+3/AAACAAEAAAD7/+7/AAACAAEAAAD7/+//AAACAAEAAAD7//D/AAACAAEAAAD7/+P/AAACAAEAAAD8/+P/AAACAAEAAAD9/+P/AAACAAEAAAD+/+P/AAACAAEAAAD//+P/AAACAAEAAAAAAOP/AAACAAEAAAABAOP/AAACAAEAAAACAOP/AAACAAEAAAADAOP/AAACAAEAAAAEAOP/AAACAAEAAAAFAOP/AAACAAEAAAAGAOP/AAACAAEAAAA=")
 tile_set = SubResource("TileSet_pfkox")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=928876341]
+[node name="Area2D" type="Area2D" parent="." unique_id=1943108278]
+script = ExtResource("3_1walv")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=928876341]
 position = Vector2(16, -237)
 scale = Vector2(0.46, 0.46)
 texture = ExtResource("3_pfkox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1162869044]
+position = Vector2(16, -238)
+scale = Vector2(3.415, 3.415)
+shape = SubResource("CircleShape2D_dx3ca")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=886763232]
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer" unique_id=994234301]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -13.5
+offset_right = 2.0
+offset_bottom = 13.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/fill = SubResource("StyleBoxTexture_1walv")
+value = 10.0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/ProgressBar" unique_id=998187446]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
