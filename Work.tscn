@@ -211,6 +211,13 @@ position = Vector2(152, 40)
 scale = Vector2(0.385, 0.385)
 next_scene = "uid://b7iuggccq6o5h"
 
+[node name="Label" type="Label" parent="Object" unique_id=1398448503]
+offset_left = -62.33766
+offset_top = -103.89611
+offset_right = 39.66234
+offset_bottom = -80.89611
+text = "Supermarket"
+
 [node name="Area2D" type="Area2D" parent="." unique_id=1943108278]
 script = ExtResource("3_1walv")
 
@@ -255,3 +262,11 @@ offset_bottom = 51.0
 scale = Vector2(1.7598654, 1.5600001)
 value = 50.0
 metadata/_edit_group_ = true
+
+[node name="HoldSpaceText" type="Label" parent="ProgressBar" unique_id=506949333]
+layout_mode = 0
+offset_left = -18.183208
+offset_top = -25.641026
+offset_right = 133.81679
+offset_bottom = -2.6410255
+text = "Hold SPACE To work"
