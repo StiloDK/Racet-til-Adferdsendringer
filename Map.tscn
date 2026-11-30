@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://dh8njmfjiyg5"]
 
-[ext_resource type="Script" uid="uid://bl8vthfa4ifp6" path="res://SwitchScene.gd" id="1_7if1s"]
 [ext_resource type="PackedScene" uid="uid://c7n62l8fdi7cp" path="res://Player.tscn" id="1_gfjgm"]
 [ext_resource type="Texture2D" uid="uid://d0q2g65ahgok" path="res://assets/sprites/world_tileset.png" id="2_3vi7k"]
 [ext_resource type="PackedScene" uid="uid://cyv2k5j3twu8y" path="res://coin.tscn" id="3_3h1ab"]
+[ext_resource type="Texture2D" uid="uid://c2pws875yix35" path="res://Car,Bike,Train,Typeshit/car.png" id="5_8qak7"]
 [ext_resource type="PackedScene" uid="uid://b4bxaant4pf8a" path="res://GetBycycle.tscn" id="5_v6avs"]
 
 [sub_resource type="Animation" id="Animation_3h1ab"]
@@ -189,7 +189,6 @@ navigation_layer_0/layers = 1
 sources/0 = SubResource("TileSetAtlasSource_3h1ab")
 
 [node name="Game" type="Node2D" unique_id=558776196]
-script = ExtResource("1_7if1s")
 
 [node name="CharacterBody2D" parent="." unique_id=499769769 instance=ExtResource("1_gfjgm")]
 position = Vector2(1, 0)
@@ -241,3 +240,7 @@ position = Vector2(366, -23)
 
 [node name="Object" parent="." unique_id=517776373 instance=ExtResource("5_v6avs")]
 position = Vector2(150, -67)
+
+[node name="Car" type="Sprite2D" parent="." unique_id=303649464]
+position = Vector2(68, -413)
+texture = ExtResource("5_8qak7")

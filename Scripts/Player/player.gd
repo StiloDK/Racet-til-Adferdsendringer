@@ -17,6 +17,10 @@ func _physics_process(delta: float) -> void:
 		sprite.play("right")
 	elif direction.x < 0:
 		sprite.play("left")
+	elif direction.y < 0:
+		sprite.play("up")
+	elif direction.y > 0:
+		sprite.play("down")
 	else:
 		sprite.play("idle")
 

@@ -3,8 +3,12 @@
 [ext_resource type="Script" uid="uid://dcd2gp6dj8r80" path="res://Scripts/Player/player.gd" id="1_kpjcp"]
 [ext_resource type="Texture2D" uid="uid://nq3ibhj3isuu" path="res://Pictures Daniel/IMG_2669.png" id="2_cxr5p"]
 [ext_resource type="Texture2D" uid="uid://bvw3uwdeqvhwl" path="res://Pictures Daniel/IMG_2668.png" id="2_e80uo"]
+[ext_resource type="Texture2D" uid="uid://deyrbcm02qx5l" path="res://Pictures Daniel/RUIMG_2727.png" id="2_oudfo"]
+[ext_resource type="Texture2D" uid="uid://ba2g6dquw0sxu" path="res://Pictures Daniel/DLIMG_2730.png" id="2_r3kul"]
 [ext_resource type="Texture2D" uid="uid://gwvc0bgmnace" path="res://Pictures Daniel/IMG_2666.png" id="3_cxr5p"]
+[ext_resource type="Texture2D" uid="uid://bktedunwa4uwt" path="res://Pictures Daniel/LUIMG_2726.png" id="3_d6rpx"]
 [ext_resource type="Texture2D" uid="uid://dmxm1ddsyf7r8" path="res://Pictures Daniel/RIMG_2669-removebg-preview.png" id="3_hp6x6"]
+[ext_resource type="Texture2D" uid="uid://1gnim56ysjeq" path="res://Pictures Daniel/DRIMG_2730.png" id="3_jatw7"]
 [ext_resource type="Texture2D" uid="uid://1a33ispsrbht" path="res://Pictures Daniel/RIMG_2664-removebg-preview.png" id="3_wi0c6"]
 [ext_resource type="Texture2D" uid="uid://cmjewyns0hijt" path="res://Pictures Daniel/RIMG_2665-removebg-preview.png" id="4_hp6x6"]
 [ext_resource type="Texture2D" uid="uid://dvqjubc5ljij1" path="res://Pictures Daniel/IMG_2665.png" id="4_tdg3f"]
@@ -16,6 +20,17 @@
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dtqjt"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_r3kul")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_jatw7")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_cxr5p")
@@ -60,6 +75,17 @@ animations = [{
 "loop": 1,
 "name": &"right",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_oudfo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_d6rpx")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
 }]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=499769769]
@@ -75,4 +101,5 @@ shape = SubResource("CircleShape2D_lo33q")
 position = Vector2(13, -31.054684)
 scale = Vector2(1.0424002, 0.2701744)
 sprite_frames = SubResource("SpriteFrames_dtqjt")
-animation = &"right"
+animation = &"down"
+frame_progress = 0.1815015
