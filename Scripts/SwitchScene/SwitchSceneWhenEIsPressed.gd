@@ -14,6 +14,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 func _on_body_exited(body: Node2D) -> void:
 	player_nearby = false
+	print("Player is not nearby")
 
 func _process(_delta: float) -> void:
 	if player_nearby and Input.is_key_pressed(KEY_E):

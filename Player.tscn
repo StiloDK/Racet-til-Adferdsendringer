@@ -102,4 +102,4 @@ position = Vector2(13, -31.054684)
 scale = Vector2(1.0424002, 0.2701744)
 sprite_frames = SubResource("SpriteFrames_dtqjt")
 animation = &"down"
-frame_progress = 0.1815015
+frame_progress = 0.5127127
